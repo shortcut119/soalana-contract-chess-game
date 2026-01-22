@@ -1,57 +1,56 @@
-# poly-market-maker 
+<p align="center">
+  <img src=https://i.imgur.com/SYBlC49.jpg>
+</p>
 
-Scaffolded market-maker keeper for the Polymarket CLOB. It wires CLI options to an app that manages strategies, orderbook sync, pricing feed, gas pricing, and Prometheus metrics. Most trading, contract, and API logic are placeholders and need implementation before production use.
+<h1 align="center">Solana Chess</h1>
+<p align="center"><strong>Chess Engine written in Anchor Framework</strong></p>
 
-## Prerequisites
-- Node.js 18+
-- npm (default; pnpm/yarn not configured here)
+<div align="center">
 
-## Setup
-```bash
-npm install
+  <a href="https://opensource.org/licenses/MIT">![License](https://img.shields.io/badge/License-MIT-yellow.svg)</a>  
+
+</div>
+
+## Installation
+
+```sh
+anchor build
+anchor deploy
 ```
 
-## Configuration
-The CLI reads flags and/or environment variables:
-- `--private-key` / `PRIVATE_KEY`: trader key
-- `--rpc-url` / `RPC_URL`: Ethereum JSON-RPC endpoint
-- `--clob-api-url` / `CLOB_API_URL`: CLOB HTTP API base
-- `--sync-interval`: seconds between strategy syncs (default 30)
-- `--refresh-frequency`: orderbook refresh frequency (seconds, default 5)
-- `--gas-strategy`: `fixed | station | web3` (default `web3`)
-- `--gas-station-url` / `GAS_STATION_URL`: gas station endpoint (if used)
-- `--fixed-gas-price`: gwei when using `fixed`
-- `--metrics-server-port`: Prometheus metrics port (default 9008)
-- `--condition-id` / `CONDITION_ID`: market condition id
-- `--strategy` / `STRATEGY`: `amm | bands`
-- `--strategy-config` / `CONFIG`: path to strategy JSON config
+## Testing
 
-Example (dev):
-```bash
-npm run dev -- \
-  --private-key 0xabc... \
-  --rpc-url https://rpc.example \
-  --clob-api-url https://clob.example \
-  --condition-id 0xcond... \
-  --strategy amm \
-  --strategy-config ./config/amm.json
+```sh
+anchor test
+// OR
+cargo run ./client/
 ```
 
-## Running
-- Dev (ts-node-dev): `npm run dev -- [options]`
-- Build: `npm run build`
-- Run built JS: `npm start -- [options]`
+## Note 
 
-## Metrics
-Prometheus endpoint on `/metrics` (default port `9008`). Uses `prom-client` with default metrics.
+This fork uses the commit [68d5034abf0e0365f98726a63bf0bcace454b403](https://github.com/vicyyn/sol-chess/tree/68d5034abf0e0365f98726a63bf0bcace454b403) from the sol-chess repository, which was used in the [Solana-Unity-Chess](https://github.com/magicblock-labs/Solana-Unity-Chess) example.
 
-## Current state and TODOs
-- CLOB API client, token IDs, pricing, and auth are placeholders.
-- OrderBookManager lacks fetch/cancel/place implementation.
-- AMM and Bands strategies are stubs; config schema not enforced.
-- Contracts/helpers for approvals and balances are TODO.
-- GasStation only returns fixed fallback; provider/station fetch pending.
-- Tests are absent (`npm test` is a placeholder).
+## Program
 
-Use this repo as a starting point; expect to fill the TODOs before real trading.
+- You can find the sol-chess program and the IDL deployed in Devnet at [ChessfTT9XpWA9WxrSSLMnCseRqykb9LaMXKMhyWEiR4](https://explorer.solana.com/address/ChessfTT9XpWA9WxrSSLMnCseRqykb9LaMXKMhyWEiR4?cluster=devnet). 
+- If you want to intereact with the [React UI](https://chess.vicyyn.com/) by vicyyn use instead [CCdU3zmYqPZaR2twy5hqcJmFV36tRpFC81seKUE8HVwX](https://explorer.solana.com/address/CCdU3zmYqPZaR2twy5hqcJmFV36tRpFC81seKUE8HVwX?cluster=devnet) as program ID.
 
+## Autogenerating the Unity Client
+
+- You can autogenerate the Unity client from the [IDL](https://solscan.io/account/ChessfTT9XpWA9WxrSSLMnCseRqykb9LaMXKMhyWEiR4?cluster=devnet#anchorProgramIDL) with:
+
+```csharp
+dotnet tool install -g Solana.Unity.Anchor.Tool
+dotnet anchorgen -i idl.json -o src/SolChessProgram.cs
+```
+
+## Features
+|         Feature         | Implemented |
+|-------------------------|:-----------:|
+| Check Legal Moves       |      ✅     |
+| Checkmate               |      ✅     |
+| Enpassant               |      ✅     |
+| Castling                |      ✅     |
+| Promotion               |      ✅     |
+| Elo                     |      ✅     |
+| Time Control            |      ❌     |
